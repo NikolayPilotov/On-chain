@@ -7,6 +7,7 @@ Run:
   uvicorn app:app --reload
 """
 
+import os
 import re
 from decimal import Decimal, getcontext
 from datetime import datetime, timezone
@@ -17,9 +18,8 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-# <<< PASTE YOUR ETHERSCAN API KEY HERE >>>
-ETHERSCAN_API_KEY = "WKVUI6DNJYCWF5YGT8QBA1Y5QU21528PQE"
-# ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+# Set ETHERSCAN_API_KEY in the environment before starting the server.
+ETHERSCAN_API_KEY = os.environ.get("ETHERSCAN_API_KEY", "")
 # Tip: do NOT expose this key to the browser. Keep it server-side.
 
 API_BASE = "https://api.etherscan.io/api"
